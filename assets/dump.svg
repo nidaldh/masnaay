@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900" width="400" height="900">
+    <style>
+        .body-part {
+        fill: none;
+        stroke: #000000;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        }
+    </style>
+
+    <!-- HEAD -->
+    <path id="head" class="body-part"
+        d="M 168 75
+       C 168 40, 232 40, 232 75
+       C 232 105, 220 120, 200 122
+       C 180 120, 168 105, 168 75 Z"/>
+
+    <!-- NECK -->
+    <path id="neck" class="body-part"
+        d="M 180 120
+       Q 200 125, 220 120
+       L 225 155
+       L 175 155
+       Z"/>
+
+    <!-- LEFT SHOULDER JOINT -->
+    <path id="left-shoulder-joint" class="body-part"
+        d="M 175 155
+       L 115 158
+       C 95 162, 85 180, 88 198
+       L 135 188
+       Z"/>
+
+    <!-- RIGHT SHOULDER JOINT -->
+    <path id="right-shoulder-joint" class="body-part"
+        d="M 225 155
+       L 285 158
+       C 305 162, 315 180, 312 198
+       L 265 188
+       Z"/>
+
+    <!-- CHEST PLATE -->
+    <path id="chest-plate" class="body-part"
+        d="M 175 155
+       L 135 188
+       L 138 275
+       L 262 275
+       L 265 188
+       L 225 155
+       Z"/>
+
+    <!-- ABDOMEN AREA -->
+    <path id="abdomen-area" class="body-part"
+        d="M 138 275
+       L 142 360
+       L 258 360
+       L 262 275
+       Z"/>
+
+    <!-- PELVIC AREA -->
+    <path id="pelvic-area" class="body-part"
+        d="M 142 360
+       L 138 405
+       L 145 445
+       L 180 455
+       L 200 462
+       L 220 455
+       L 255 445
+       L 262 405
+       L 258 360
+       Z"/>
+
+    <!-- LEFT UPPER ARM -->
+    <path id="left-upper-arm" class="body-part"
+        d="M 88 198
+       L 72 250
+       L 65 335
+       L 115 335
+       L 125 255
+       L 135 188
+       Z"/>
+
+    <!-- RIGHT UPPER ARM -->
+    <path id="right-upper-arm" class="body-part"
+        d="M 312 198
+       L 328 250
+       L 335 335
+       L 285 335
+       L 275 255
+       L 265 188
+       Z"/>
+
+    <!-- LEFT FOREARM -->
+    <path id="left-forearm" class="body-part"
+        d="M 65 335
+       L 55 420
+       L 52 490
+       L 102 490
+       L 108 420
+       L 115 335
+       Z"/>
+
+    <!-- RIGHT FOREARM -->
+    <path id="right-forearm" class="body-part"
+        d="M 335 335
+       L 345 420
+       L 348 490
+       L 298 490
+       L 292 420
+       L 285 335
+       Z"/>
+
+    <!-- LEFT WRIST AND HAND -->
+    <path id="left-wrist-hand" class="body-part"
+        d="M 52 490
+       L 45 545
+       C 42 570, 52 585, 75 585
+       L 100 580
+       L 105 535
+       L 102 490
+       Z"/>
+
+    <!-- RIGHT WRIST AND HAND -->
+    <path id="right-wrist-hand" class="body-part"
+        d="M 348 490
+       L 355 545
+       C 358 570, 348 585, 325 585
+       L 300 580
+       L 295 535
+       L 298 490
+       Z"/>
+
+    <!-- LEFT THIGH -->
+    <path id="left-thigh" class="body-part"
+        d="M 145 445
+       L 180 455
+       L 200 462
+       L 195 520
+       L 185 590
+       L 135 590
+       L 130 510
+       Z"/>
+
+    <!-- RIGHT THIGH -->
+    <path id="right-thigh" class="body-part"
+        d="M 255 445
+       L 220 455
+       L 200 462
+       L 205 520
+       L 215 590
+       L 265 590
+       L 270 510
+       Z"/>
+
+    <!-- LEFT LOWER LEG (CALF) -->
+    <path id="left-lower-leg" class="body-part"
+        d="M 135 590
+       L 138 670
+       L 148 755
+       L 182 755
+       L 185 675
+       L 185 590
+       Z"/>
+
+    <!-- RIGHT LOWER LEG (CALF) -->
+    <path id="right-lower-leg" class="body-part"
+        d="M 265 590
+       L 262 670
+       L 252 755
+       L 218 755
+       L 215 675
+       L 215 590
+       Z"/>
+
+    <!-- LEFT ANKLE AND FOOT -->
+    <path id="left-ankle-foot" class="body-part"
+        d="M 148 755
+       L 142 795
+       C 138 825, 142 850, 165 855
+       L 195 855
+       C 200 850, 195 815, 188 785
+       L 182 755
+       Z"/>
+
+    <!-- RIGHT ANKLE AND FOOT -->
+    <path id="right-ankle-foot" class="body-part"
+        d="M 252 755
+       L 258 795
+       C 262 825, 258 850, 235 855
+       L 205 855
+       C 200 850, 205 815, 212 785
+       L 218 755
+       Z"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- USB device filter for thermal printers (Rongta RP400H and similar) -->
+    <!-- This is a generic filter - specific vendor/product IDs can be added if known -->
+    <!-- Common thermal printer vendor IDs: 0x04E8 (Samsung), 0x04F9 (Brother), etc. -->
+    <!-- Note: Rongta RP400H may use different vendor IDs depending on the chipset -->
+    <usb-device class="255" subclass="255" protocol="255" />
+</resources>
+

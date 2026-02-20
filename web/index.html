@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Mahaly is your complete Retail Management and Stocktaking solution. Streamline inventory tracking, sales, and POS operations with powerful features like barcode scanning, receipt printing, and comprehensive reporting.">
+  <meta name="keywords" content="retail management, stocktaking, inventory control, point of sale, barcode scanner, receipt printer, business management, mahaly">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Mahaly">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Mahaly - Retail Management & Stocktaking</title>
+  <link rel="manifest" id="manifest-link" href="manifest.json">
+  
+  <script>
+    (function() {
+      const isArabic = navigator.language.startsWith('ar');
+      if (isArabic) {
+        document.documentElement.setAttribute('dir', 'rtl');
+        document.documentElement.setAttribute('lang', 'ar');
+        
+        document.title = "محلي - إدارة متاجر وجرد مخزون";
+        
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', "محلي هو حلك المتكامل لإدارة المتاجر وجرد المخزون. تتبع المخزون، المبيعات، ونقاط البيع مع ميزات قوية مثل مسح الباركود، طباعة الإيصالات، وتقارير شاملة.");
+        
+        const metaKeywords = document.querySelector('meta[name="keywords"]');
+        if (metaKeywords) metaKeywords.setAttribute('content', "إدارة البيع بالتجزئة، جرد المخزون، التحكم في المخزون، نقطة البيع، ماسح الباركود، طابعة الإيصالات، إدارة الأعمال، محلي");
+        
+        const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+        if (appleTitle) appleTitle.setAttribute('content', "محلي");
+        
+        const manifestLink = document.getElementById('manifest-link');
+        if (manifestLink) manifestLink.setAttribute('href', "manifest_ar.json");
+      }
+    })();
+  </script>
+
+  <!-- Web Serial API support for USB printer connection -->
+  <script src="web_serial.js"></script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Register Web Serial API handler for Flutter platform channels
+    window.addEventListener('load', function(ev) {
+      // The Web Serial API handler is in web_serial.js
+      // Flutter will call methods via platform channels
+    });
+  </script>
+</body>
+</html>
