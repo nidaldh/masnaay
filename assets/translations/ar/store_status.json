@@ -1,0 +1,38 @@
+{
+  "storeStatusTitle": "حالة المتجر",
+  "currentStatus": "الحالة الحالية",
+  "lastUpdated": "آخر تحديث",
+  "statusPending": "قيد المراجعة",
+  "statusSuspended": "معلق",
+  "statusOverdue": "متأخر في الدفع",
+  "statusActive": "نشط",
+  
+  "pendingTitle": "المتجر قيد المراجعة",
+  "pendingMessage": "متجرك قيد المراجعة حالياً. سنقوم بإشعارك بمجرد اكتمال المراجعة.",
+  "pendingTimeline": "المراجعة تستغرق عادة 1-3 أيام عمل",
+  "pendingRequiredDocs": "المستندات المطلوبة",
+  "pendingContactSupport": "الاتصال بالدعم",
+  
+  "suspendedTitle": "المتجر معلق",
+  "suspendedMessage": "تم تعليق متجرك. يرجى الاتصال بالدعم لمزيد من المعلومات.",
+  "suspendedReason": "سبب التعليق",
+  "suspendedSteps": "خطوات الحل",
+  "suspendedAppeal": "عملية الاستئناف",
+  
+  "overdueTitle": "متأخر في الدفع",
+  "overdueMessage": "دفعة اشتراك متجرك متأخرة. يرجى دفع المبلغ المتأخر لمتابعة استخدام هذا التطبيق.",
+  "overdueAmount": "المبلغ المستحق",
+  "overdueDueDate": "تاريخ الاستحقاق",
+  "overdueGracePeriod": "فترة السماح",
+  "overdueMakePayment": "إجراء الدفع",
+  
+  "actionContactSupport": "الاتصال بالدعم",
+  "actionUpdateInfo": "تحديث المعلومات",
+  "actionMakePayment": "إجراء الدفع",
+  "actionRefreshStatus": "تحديث الحالة",
+  "actionGoHome": "الذهاب للرئيسية",
+  
+  "supportEmail": "support@mahaly.com",
+  "supportPhone": "+966 50 123 4567",
+  "supportHours": "الأحد - الخميس، 9 صباحاً - 6 مساءً"
+}

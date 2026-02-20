@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../../../larvel/mahali-backend"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive"
+	}
+}
