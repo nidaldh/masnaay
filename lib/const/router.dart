@@ -1,0 +1,628 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mahaly/auth_provider.dart';
+import 'package:mahaly/providers/permission_provider.dart';
+import 'package:mahaly/const/app_permissions.dart';
+import 'package:mahaly/models/contact_model.dart';
+import 'package:mahaly/models/expense_model.dart';
+import 'package:mahaly/models/order_model.dart';
+import 'package:mahaly/models/store_model.dart';
+import 'package:mahaly/models/vendor/purchase_model.dart';
+import 'package:mahaly/screens/auth/reset_password_screen.dart';
+import 'package:mahaly/screens/cash/cash_screen.dart';
+import 'package:mahaly/screens/checks/payable_checks_screen.dart';
+import 'package:mahaly/screens/checks/receivable_checks_screen.dart';
+import 'package:mahaly/screens/contact/add_payment_screen.dart';
+import 'package:mahaly/screens/contact/customer_detail_screen.dart';
+import 'package:mahaly/screens/contact/customer_form_screen.dart';
+import 'package:mahaly/screens/contact/customer_payments_screen.dart';
+import 'package:mahaly/screens/contact/customer_list_screen.dart';
+import 'package:mahaly/screens/dashboard_screen.dart';
+import 'package:mahaly/screens/expenses/expense_detail_screen.dart';
+import 'package:mahaly/screens/expenses/expense_form.dart';
+import 'package:mahaly/screens/expenses/expense_list_screen.dart';
+import 'package:mahaly/screens/expenses/expense_payment_screen.dart';
+import 'package:mahaly/screens/not_found_screen.dart';
+import 'package:mahaly/screens/common/access_denied_screen.dart';
+import 'package:mahaly/screens/order_detail_screen.dart';
+import 'package:mahaly/screens/orders/edit_order_screen.dart';
+import 'package:mahaly/screens/products/product_attributes_form_screen.dart';
+import 'package:mahaly/screens/products/product_form.dart';
+import 'package:mahaly/screens/products/product_history_screen.dart';
+import 'package:mahaly/screens/products/product_list_screen.dart';
+import 'package:mahaly/screens/reports/income_statement_screen.dart';
+import 'package:mahaly/screens/sale_screen.dart';
+import 'package:mahaly/screens/sales/multi_payment_screen.dart';
+import 'package:mahaly/screens/products/product_sales_report_screen.dart';
+import 'package:mahaly/screens/sales/products_sales_report_screen.dart';
+import 'package:mahaly/screens/sales/sales_report_screen.dart';
+import 'package:mahaly/screens/splash_screen.dart';
+import 'package:mahaly/screens/home_screen.dart';
+import 'package:mahaly/screens/auth/login_screen.dart';
+import 'package:mahaly/screens/vendor/purchase/purchase_form_screen.dart';
+import 'package:mahaly/screens/vendor/purchase/purchase_info_screen.dart';
+import 'package:mahaly/screens/vendor/vendor_form_screen.dart';
+import 'package:mahaly/screens/vendor/vendor_info_screen.dart';
+import 'package:mahaly/screens/vendor/vendor_list_screen.dart';
+import 'package:mahaly/screens/vendor/vendor_payment_list_screen.dart';
+import 'package:mahaly/screens/warehouse_screen.dart';
+import 'package:mahaly/screens/reservations/reservation_list_screen.dart';
+import 'package:mahaly/screens/reservations/reservation_detail_screen.dart';
+import 'package:mahaly/screens/reservations/reservation_form_screen.dart';
+import 'package:mahaly/screens/reservations/product_reservations_screen.dart';
+import 'package:mahaly/utils/user_manager.dart';
+import 'package:mahaly/screens/feature_disabled_screen.dart';
+import 'package:mahaly/const/feature_names.dart';
+import 'package:mahaly/screens/transformations/transformation_list_screen.dart';
+import 'package:mahaly/screens/transformations/create_transformation_screen.dart';
+import 'package:mahaly/screens/transformations/transformation_detail_screen.dart';
+import 'package:mahaly/screens/purchase/purchase_screen.dart';
+import 'package:mahaly/utils/router_utils.dart';
+import 'package:provider/provider.dart';
+import 'package:mahaly/models/user_list_item_model.dart';
+import 'package:mahaly/screens/admin/user_permissions/user_list_for_permissions_screen.dart';
+import 'package:mahaly/screens/admin/user_permissions/edit_user_permissions_screen.dart';
+import 'package:mahaly/const/app_paths.dart';
+
+GoRouter? _globalRouterInstance;
+
+void setGlobalRouter(GoRouter router) {
+  _globalRouterInstance = router;
+}
+
+Future<Object?> navigateTo(String path,
+    {bool forceGo = false, Object? extra}) async {
+  if (_globalRouterInstance == null) {
+    if (kDebugMode) {
+      print("Router not initialized for navigateTo: $path");
+    }
+    return null;
+  }
+  if (forceGo) {
+    _globalRouterInstance!.go(path, extra: extra);
+    return null;
+  } else {
+    return await _globalRouterInstance!.push(path, extra: extra);
+  }
+}
+
+List<RouteBase> get appRoutes => [
+      _buildFeatureDisabledRoute(),
+      GoRoute(
+        path: AppPaths.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.home,
+        builder: (context, state) => const HomeScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state),
+      ),
+      GoRoute(
+        path: AppPaths.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.sales,
+        builder: (context, state) => const SaleScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.actionOrderCreate]),
+      ),
+      GoRoute(
+        path: AppPaths.multiPayment,
+        builder: (context, state) => MultiPaymentScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.actionOrderCreate]),
+      ),
+      GoRoute(
+        path: AppPaths.salesReport,
+        builder: (context, state) => const SalesReportScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.screenOrderList]),
+      ),
+      GoRoute(
+        name: 'order',
+        path: AppPaths.order,
+        builder: (context, state) =>
+            OrderDetailScreen(orderId: state.pathParameters['id']),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.screenOrderDetails]),
+      ),
+      GoRoute(
+        path: AppPaths.editOrder,
+        builder: (context, state) {
+          final order = state.extra! as OrderModel;
+          return EditOrderScreen(order: order);
+        },
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.actionOrderEdit]),
+      ),
+      GoRoute(
+        path: AppPaths.productsSalesReport,
+        builder: (context, state) => const ProductsSalesReportScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.screenOrderList]),
+      ),
+      GoRoute(
+        path: AppPaths.productsList,
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.screenProductList]),
+        builder: (context, state) => const ProductListScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.warehouse,
+        redirect: _featureRedirect(
+            (store) => store.enableWarehouse,
+            AppPaths.home,
+            FeatureNames.warehouse,
+            [AppPermissions.screenProductList]),
+        builder: (context, state) => const WarehouseScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.customers,
+        redirect: _featureRedirect(
+            (store) => store.enableCustomers,
+            AppPaths.home,
+            FeatureNames.customers,
+            [AppPermissions.screenCustomerList]),
+        builder: (context, state) => CustomerListScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.expenses,
+        redirect: _featureRedirect(
+            (store) => store.enableExpenses,
+            AppPaths.home,
+            FeatureNames.expenses,
+            [AppPermissions.screenExpenseList]),
+        builder: (context, state) => const ExpenseListScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.expenseAdd,
+        redirect: _featureRedirect(
+            (store) => store.enableExpenses,
+            AppPaths.home,
+            FeatureNames.expenses,
+            [AppPermissions.actionExpenseCreate]),
+        builder: (context, state) => const ExpenseFormScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.expenseEdit,
+        redirect: _featureRedirect(
+            (store) => store.enableExpenses,
+            AppPaths.home,
+            FeatureNames.expenses,
+            [AppPermissions.actionExpenseEdit]),
+        builder: (context, state) {
+          final expense = state.extra! as ExpenseModel;
+          return ExpenseFormScreen(expense: expense);
+        },
+      ),
+      GoRoute(
+        path: AppPaths.contact,
+        redirect: _featureRedirect(
+            (store) => store.enableCustomers,
+            AppPaths.home,
+            FeatureNames.customers,
+            [AppPermissions.screenCustomerDetails]),
+        builder: (context, state) => CustomerDetailScreen(
+          contactId: state.pathParameters['contactId'],
+        ),
+      ),
+      GoRoute(
+        path: AppPaths.contactForm,
+        redirect: _featureRedirect((store) => store.enableCustomers,
+            AppPaths.home, FeatureNames.customers, [
+          AppPermissions.actionCustomerCreate,
+          AppPermissions.actionCustomerEdit
+        ]),
+        builder: (context, state) {
+          if (state.extra != null) {
+            final contact = state.extra! as ContactModel;
+            return ContactFormScreen(contact: contact);
+          }
+          return ContactFormScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPaths.addContactPayment,
+        redirect: _featureRedirect((store) => store.enableCustomers,
+            AppPaths.home, FeatureNames.customers, [
+          AppPermissions.actionPaymentReceiveCreate,
+          AppPermissions.actionPaymentPayCreate
+        ]),
+        builder: (context, state) => AddPaymentScreen(),
+      ),
+      GoRoute(
+        name: 'contact-payments',
+        path: AppPaths.contactPayments,
+        redirect: _featureRedirect(
+            (store) => store.enableCustomers,
+            AppPaths.home,
+            FeatureNames.customers,
+            [AppPermissions.screenPaymentList]),
+        builder: (context, state) => ContactPaymentsScreen(
+          contactId: int.parse(state.pathParameters['contactId']!),
+        ),
+      ),
+      GoRoute(
+        path: AppPaths.vendorForm,
+        redirect: _featureRedirect((store) => store.enableVendors,
+            AppPaths.home, FeatureNames.vendors, [
+          AppPermissions.actionVendorCreate,
+          AppPermissions.actionVendorEdit
+        ]),
+        builder: (context, state) {
+          if (state.extra != null) {
+            final vendor = state.extra! as ContactModel;
+            return VendorFormScreen(vendor: vendor);
+          }
+          return const VendorFormScreen();
+        },
+      ),
+      GoRoute(
+        path: AppPaths.vendors,
+        redirect: _featureRedirect(
+            (store) => store.enableVendors,
+            AppPaths.home,
+            FeatureNames.vendors,
+            [AppPermissions.screenVendorList]),
+        builder: (context, state) => const VendorListScreen(),
+      ),
+      GoRoute(
+        name: 'vendor-info',
+        path: AppPaths.vendorInfo,
+        redirect: _featureRedirect(
+            (store) => store.enableVendors,
+            AppPaths.home,
+            FeatureNames.vendors,
+            [AppPermissions.screenVendorDetails]),
+        builder: (context, state) =>
+            VendorInfoScreen(vendorId: state.pathParameters['vendorId']),
+      ),
+      GoRoute(
+        name: 'purchase-form',
+        path: AppPaths.purchaseForm,
+        redirect: _featureRedirect(
+            (store) => store.enableVendors,
+            AppPaths.home,
+            FeatureNames.vendors,
+            [AppPermissions.actionPurchaseCreate]),
+        builder: (context, state) {
+          final vendorId = state.pathParameters['vendorId']!;
+          if (state.extra != null) {
+            final purchase = state.extra! as PurchaseModel;
+            return PurchaseFormScreen(vendorId: vendorId, purchase: purchase);
+          }
+          return PurchaseFormScreen(vendorId: vendorId);
+        },
+      ),
+      GoRoute(
+        path: AppPaths.vendorPurchase,
+        redirect: _featureRedirect(
+            (store) => store.enableVendors,
+            AppPaths.home,
+            FeatureNames.vendors,
+            [AppPermissions.screenPurchaseDetails]),
+        builder: (context, state) => PurchaseInfoScreen(
+          vendorId: state.pathParameters['vendorId']!,
+          purchaseId: state.pathParameters['purchaseId']!,
+        ),
+      ),
+      GoRoute(
+        path: AppPaths.receivableChecks,
+        redirect: _featureRedirect((store) => store.enableChecks, AppPaths.home,
+            FeatureNames.checks, [AppPermissions.screenCheckReceivableList]),
+        builder: (context, state) => const ReceivableChecksScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.payableChecks,
+        redirect: _featureRedirect((store) => store.enableChecks, AppPaths.home,
+            FeatureNames.checks, [AppPermissions.screenCheckPayableList]),
+        builder: (context, state) => const PayableChecksScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.dashboard,
+        builder: (context, state) => const DashboardScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state),
+      ),
+      GoRoute(
+        name: 'vendor-payments',
+        path: AppPaths.vendorPayments,
+        redirect: _featureRedirect(
+            (store) => store.enableVendors,
+            AppPaths.home,
+            FeatureNames.vendors,
+            [AppPermissions.screenPaymentList]),
+        builder: (context, state) =>
+            VendorPaymentListScreen(vendorId: state.pathParameters['vendorId']),
+      ),
+      GoRoute(
+        path: AppPaths.expenseDetail,
+        redirect: _featureRedirect(
+            (store) => store.enableExpenses,
+            AppPaths.home,
+            FeatureNames.expenses,
+            [AppPermissions.screenExpenseDetails]),
+        builder: (context, state) =>
+            ExpenseDetailScreen(expenseId: state.pathParameters['id']),
+      ),
+      GoRoute(
+        path: AppPaths.expensePayment,
+        redirect: _featureRedirect(
+            (store) => store.enableExpenses,
+            AppPaths.home,
+            FeatureNames.expenses,
+            [AppPermissions.actionPaymentPayCreate]),
+        builder: (context, state) {
+          final extra = state.extra! as Map<String, dynamic>;
+          final expense = extra['expense'] as ExpenseModel;
+          return ExpensePaymentScreen(expense: expense);
+        },
+      ),
+      GoRoute(
+        path: AppPaths.resetPassword,
+        builder: (context, state) => const ResetPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.productSalesReport,
+        builder: (context, state) => ProductSalesReportScreen(
+          productId: state.pathParameters['productId'],
+          productName: state.extra.toString(),
+        ),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.screenOrderList]),
+      ),
+      GoRoute(
+        path: AppPaths.productHistory,
+        builder: (context, state) => ProductHistoryScreen(
+          productId: state.pathParameters['productId'],
+        ),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [
+              AppPermissions.screenProductDetails
+            ]),
+      ),
+      GoRoute(
+        path: AppPaths.cash,
+        redirect: _featureRedirect(
+            (store) => store.enableCashTransactions,
+            AppPaths.home,
+            FeatureNames.cashTransactions,
+            [AppPermissions.screenCashList]),
+        builder: (context, state) => const CashInfoScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.createProductAttributes,
+        redirect: _featureRedirect(
+            (store) => store.enableProductAttributes,
+            AppPaths.home,
+            FeatureNames.productAttributes,
+            [AppPermissions.actionProductCreate]),
+        builder: (context, state) => const AttributeCreationScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.productForm,
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [
+              AppPermissions.actionProductCreate,
+              AppPermissions.actionProductEdit
+            ]),
+        builder: (context, state) {
+          if (state.extra != null) {
+            final productId = state.extra! as dynamic;
+            return ProductForm(productId: productId);
+          }
+          return const ProductForm(productId: null);
+        },
+      ),
+      GoRoute(
+        path: AppPaths.incomeStatement,
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state),
+        builder: (context, state) => const IncomeStatementScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.reservations,
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [
+              AppPermissions.screenProductReservationList
+            ]),
+        builder: (context, state) => const ReservationListScreen(),
+        routes: [
+          GoRoute(
+            path: 'add',
+            builder: (context, state) => const ReservationFormScreen(),
+            redirect: (context, state) =>
+                redirectIfUnauthenticatedOrMissingPermission(context, state,
+                    requiredPermissionsOneOf: [
+                  AppPermissions.actionProductReservationCreate
+                ]),
+          ),
+          GoRoute(
+              path: ':id',
+              builder: (context, state) {
+                final reservationId = state.pathParameters['id'];
+                return ReservationDetailScreen(reservationId: reservationId!);
+              },
+              redirect: (context, state) =>
+                  redirectIfUnauthenticatedOrMissingPermission(context, state,
+                      requiredPermissionsOneOf: [
+                        AppPermissions.screenProductReservationDetails
+                      ]),
+              routes: [
+                GoRoute(
+                  path: 'edit',
+                  builder: (context, state) {
+                    final reservationId = state.pathParameters['id'];
+                    return ReservationFormScreen(reservationId: reservationId);
+                  },
+                  redirect: (context, state) =>
+                      redirectIfUnauthenticatedOrMissingPermission(
+                          context, state, requiredPermissionsOneOf: [
+                    AppPermissions.actionProductReservationEdit
+                  ]),
+                ),
+              ]),
+        ],
+      ),
+      GoRoute(
+        path: AppPaths.productReservations,
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [
+              AppPermissions.screenProductReservationList
+            ]),
+        builder: (context, state) {
+          final Map<String, dynamic>? extraData =
+              state.extra as Map<String, dynamic>?;
+          return ProductReservationsScreen(
+            productId: extraData?['productId'],
+            productName: extraData?['productName'],
+          );
+        },
+      ),
+      GoRoute(
+        path: AppPaths.transformations,
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [
+              AppPermissions.screenProductTransformationList
+            ]),
+        builder: (context, state) => const TransformationListScreen(),
+        routes: [
+          GoRoute(
+            path: 'add',
+            builder: (context, state) => const CreateTransformationScreen(),
+            redirect: (context, state) =>
+                redirectIfUnauthenticatedOrMissingPermission(context, state,
+                    requiredPermissionsOneOf: [
+                  AppPermissions.actionProductTransformationCreate
+                ]),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (context, state) {
+              final transformationId =
+                  int.tryParse(state.pathParameters['id'] ?? '');
+              if (transformationId == null) {
+                return const NotFoundScreen(path: '/transformations');
+              }
+              return TransformationDetailScreen(
+                  transformationId: transformationId);
+            },
+            redirect: (context, state) =>
+                redirectIfUnauthenticatedOrMissingPermission(context, state,
+                    requiredPermissionsOneOf: [
+                  AppPermissions.screenProductTransformationDetails
+                ]),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppPaths.purchase,
+        builder: (context, state) => const PurchaseScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(context, state,
+                requiredPermissionsOneOf: [AppPermissions.screenPurchaseList]),
+      ),
+      GoRoute(
+        path: AppPaths.accessDenied,
+        builder: (context, state) => const AccessDeniedScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.adminUserListForPermissions,
+        builder: (context, state) => const UserListForPermissionsScreen(),
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(
+          context,
+          state,
+          requiredPermissionsOneOf: [
+            AppPermissions.screenUserList,
+            AppPermissions.actionUserPermissionsEdit
+          ],
+        ),
+      ),
+      GoRoute(
+        path: AppPaths.adminEditUserPermissions,
+        builder: (context, state) {
+          final user = state.extra as UserListItemModel?;
+          if (user == null) {
+            return const NotFoundScreen();
+          }
+          return EditUserPermissionsScreen(user: user);
+        },
+        redirect: (context, state) =>
+            redirectIfUnauthenticatedOrMissingPermission(
+          context,
+          state,
+          requiredPermissionsOneOf: [AppPermissions.actionUserPermissionsEdit],
+        ),
+      ),
+    ];
+
+GoRouter createRouter(BuildContext context) {
+  return GoRouter(
+    errorBuilder: (context, state) {
+      return NotFoundScreen(path: state.uri.toString());
+    },
+    refreshListenable: Listenable.merge([
+      Provider.of<AuthProvider>(context, listen: true),
+      Provider.of<PermissionProvider>(context, listen: true),
+    ]),
+    routes: appRoutes,
+    redirect: (context, state) =>
+        redirectIfUnauthenticatedOrMissingPermission(context, state),
+  );
+}
+
+String? Function(BuildContext, GoRouterState) _featureRedirect(
+    bool Function(StoreModel store) featureCheck, String redirectTo,
+    [String? featureName, List<String>? requiredPermissionsOneOf]) {
+  return (context, state) {
+    final store = UserManager.store;
+
+    if (store == null) {
+      return redirectIfUnauthenticatedOrMissingPermission(
+        context,
+        state,
+        requiredPermissionsOneOf: requiredPermissionsOneOf,
+      );
+    }
+
+    if (!featureCheck(store)) {
+      if (featureName != null) {
+        return '/feature-disabled?featureName=${Uri.encodeComponent(featureName)}';
+      }
+      return redirectTo;
+    }
+
+    return redirectIfUnauthenticatedOrMissingPermission(
+      context,
+      state,
+      requiredPermissionsOneOf: requiredPermissionsOneOf,
+    );
+  };
+}
+
+GoRoute _buildFeatureDisabledRoute() {
+  return GoRoute(
+    path: AppPaths.featureDisabled,
+    builder: (context, state) {
+      final featureName = state.uri.queryParameters['feature'] ?? 'requested';
+      return FeatureDisabledScreen(featureName: featureName);
+    },
+  );
+}
