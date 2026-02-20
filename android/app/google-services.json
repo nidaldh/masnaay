@@ -1,0 +1,142 @@
+{
+  "project_info": {
+    "project_number": "831036258832",
+    "project_id": "atc-company-ps",
+    "storage_bucket": "atc-company-ps.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831036258832:android:226981e16c4e480ec82895",
+        "android_client_info": {
+          "package_name": "com.murad.barbers_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "831036258832-kopstkqb7eag3hjut2rh9htaeop0rfq5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.murad.barbers_store",
+            "certificate_hash": "10bb960a986b67b4c646f0da150e49941b17e7e4"
+          }
+        },
+        {
+          "client_id": "831036258832-r7pshjs5l2i5otk8a6bkod23rlpp6v3n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnkqB7AQDxuYPJxK3dnsSzelB-tIW2fq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "831036258832-o0vlhm1g8t7bd8h9odrvia76oa4gqbrc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "831036258832-0a550ikfcg1rom4d862d8r3elriqag9v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ps.nidaldh.stocktaking"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831036258832:android:b3793a016fedbe8bc82895",
+        "android_client_info": {
+          "package_name": "ps.company.atc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "831036258832-qpeqoi5l45tdm4htnuikmjftdivme72v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ps.company.atc",
+            "certificate_hash": "10bb960a986b67b4c646f0da150e49941b17e7e4"
+          }
+        },
+        {
+          "client_id": "831036258832-r7pshjs5l2i5otk8a6bkod23rlpp6v3n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnkqB7AQDxuYPJxK3dnsSzelB-tIW2fq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "831036258832-o0vlhm1g8t7bd8h9odrvia76oa4gqbrc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "831036258832-0a550ikfcg1rom4d862d8r3elriqag9v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ps.nidaldh.stocktaking"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831036258832:android:3530fec7002b9ebec82895",
+        "android_client_info": {
+          "package_name": "ps.nidaldh.stocktaking"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "831036258832-v6hllbaeugsndaq6ee9mcdct2s7rt0up.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ps.nidaldh.stocktaking",
+            "certificate_hash": "47fa702449a8932ba8ca3b585dc4266f8cfd1126"
+          }
+        },
+        {
+          "client_id": "831036258832-r7pshjs5l2i5otk8a6bkod23rlpp6v3n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnkqB7AQDxuYPJxK3dnsSzelB-tIW2fq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "831036258832-o0vlhm1g8t7bd8h9odrvia76oa4gqbrc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "831036258832-0a550ikfcg1rom4d862d8r3elriqag9v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ps.nidaldh.stocktaking"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
