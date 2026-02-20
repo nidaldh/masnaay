@@ -1,0 +1,77 @@
+import 'package:dio/dio.dart';
+import 'package:mahaly/models/expense_model.dart';
+import 'package:mahaly/models/response/failed_response_model.dart';
+import 'package:mahaly/models/vendor/payment_model.dart';
+import 'package:mahaly/providers/base_payment_provider.dart';
+import 'package:mahaly/utils/api_client.dart';
+import 'package:mahaly/utils/snack_bar.dart';
+
+class ExpensePaymentProvider extends BasePaymentProvider {
+  final ExpenseModel expense;
+
+  ExpensePaymentProvider({required this.expense}) {
+    // Expenses are always 'pay' direction
+    paymentDirection = PaymentDirection.pay;
+  }
+
+  @override
+  num get unpaidAmount => expense.unpaidAmount ?? 0;
+
+  @override
+  Future<bool> addPayment() async {
+    if (!validatePayment()) {
+      return false;
+    }
+    try {
+      isLoading = true;
+      notifyListeners();
+
+      final response =
+          await ApiClient.post('/api/v1/expenses/${expense.id}/payment', {
+        'paymentDetails': preparePaymentDetails(useCredit: false),
+        'payment_direction': paymentDirection.code,
+      });
+
+      if (response.statusCode == 200) {
+        cashAmountController.clear();
+        checks.clear();
+        selectedChecks.clear(); // Clear selected checks as well
+        isLoading = false;
+        notifyListeners();
+        return true;
+      }
+      // Show error message
+      isLoading = false;
+      notifyListeners();
+      return false;
+    } catch (e, s) {
+      isLoading = false;
+      notifyListeners();
+      if (e is DioException) {
+        final errorResponse = FailedResponseModel.fromJson(e.response!.data);
+        errorSnackBar(errorResponse.message ?? 'حدث خطأ ما');
+      } else {
+        ApiClient.logError(e, s);
+      }
+    }
+    return false;
+  }
+
+  @override
+  bool validatePayment() {
+    if (paymentTotal > unpaidAmount) {
+      errorSnackBar(
+          'المبلغ المدفوع أكبر من المبلغ المتبقي. يرجى التحقق من المبلغ المدفوع.');
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  void dispose() {
+    cashAmountController.dispose();
+    super.dispose();
+  }
+
+// Removed getter override for selectedPaymentMethods
+}
