@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>831036258832-0a550ikfcg1rom4d862d8r3elriqag9v.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.831036258832-0a550ikfcg1rom4d862d8r3elriqag9v</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>831036258832-kopstkqb7eag3hjut2rh9htaeop0rfq5.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAPWPA0R50jeTtlo86AA5t2inwwbgDgAkk</string>
+	<key>GCM_SENDER_ID</key>
+	<string>831036258832</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>ps.nidaldh.stocktaking</string>
+	<key>PROJECT_ID</key>
+	<string>atc-company-ps</string>
+	<key>STORAGE_BUCKET</key>
+	<string>atc-company-ps.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:831036258832:ios:870ffdcdc20059f4c82895</string>
+</dict>
+</plist>
