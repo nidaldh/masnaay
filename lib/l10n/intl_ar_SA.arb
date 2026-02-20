@@ -1,0 +1,18 @@
+{
+  "app_title": "تطبيق جرد المخزون",
+  "search": "بحث",
+  "refresh": "تحديث",
+  "logout": "تسجيل الخروج",
+  "product_quantity": "الكمية: {quantity}",
+  "product_sale_price": "سعر البيع: {salePrice}",
+  "product_location": "الموقع: {location}",
+  "sort_by_location": "فرز حسب الموقع",
+  "add_product": "إضافة المنتج",
+  "edit_product": "تعديل المنتج",
+  "product_name": "اسم المنتج",
+  "product_description": "الوصف",
+  "product_quantity_per_box": "الكمية لكل صندوق",
+  "product_retail_price": "سعر التجزئة",
+  "product_industrial_price": "سعر الصناعيين",
+  "select_location": "اختر الموقع"
+}
