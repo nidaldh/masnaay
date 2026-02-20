@@ -1,0 +1,222 @@
+---
+alwaysApply: false
+---
+# Database Migration and Offline Architecture Rules
+
+## Rule 1: Database Schema Migration
+
+- description: |
+    When adding new tables or columns to the SQLite database, always increment the database version and add proper migration logic in _onUpgrade method. Follow the established version progression: v1 (products) → v2 (sales) → v3 (reports) → v4 (contacts).
+  applies_to:
+  - lib/utils/database_helper.dart
+  policy:
+  - ALWAYS increment database version when making schema changes
+  - NEVER modify existing table structures without proper migration
+  - ALWAYS test migration paths from all previous versions
+  - Add table/index creation or ALTER TABLE statements in _onUpgrade for the new version
+  - Example: contacts table created in version 4 migration (oldVersion < 4)
+  example: |
+
+    ```dart
+    void _onUpgrade(Database db, int oldVersion, int newVersion) async {
+      if (oldVersion < 4) {
+        await db.execute('''CREATE TABLE IF NOT EXISTS contacts (
+          id TEXT PRIMARY KEY,
+          local_id TEXT UNIQUE,
+          name TEXT NOT NULL,
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          needs_sync INTEGER DEFAULT 1,
+          sync_status TEXT NOT NULL DEFAULT 'pending'
+        )''');
+        await db.execute('CREATE INDEX idx_contacts_name ON contacts(name)');
+      }
+    }
+    ```
+
+## Rule 2: Column Validation and Repair
+
+- description: |
+    Implement robust column existence checks and repair mechanisms to handle missing columns gracefully. This ensures backward compatibility when users upgrade from older app versions.
+  applies_to:
+  - lib/utils/database_helper.dart
+  policy:
+  - ALWAYS implement column existence checks for robustness
+  - ALWAYS provide fallback repair for missing columns
+  - Use PRAGMA table_info to validate schema
+  - Add missing columns with proper defaults using ALTER TABLE
+  - Handle errors gracefully with graceful degradation
+  example: |
+
+    ```dart
+    Future<void> _ensureTableSchema(String tableName) async {
+      final db = await database;
+      try {
+        final columns = await db.rawQuery("PRAGMA table_info($tableName)");
+        final columnNames = columns.map((col) => col['name'] as String).toSet();
+        
+        if (!columnNames.contains('last_synced_at')) {
+          await db.execute('ALTER TABLE $tableName ADD COLUMN last_synced_at TEXT');
+        }
+      } catch (e) {
+        print('Schema validation error: $e');
+        // App continues to work
+      }
+    }
+    ```
+
+## Rule 3: Offline Model Enhancement Pattern
+
+- description: |
+    When adding offline support to existing models, follow the standardized offline field pattern and implement required methods for SQLite serialization, validation, and conflict resolution.
+  applies_to:
+  - lib/models/*.dart
+  policy:
+  - Add standard offline fields: localId, createdAt, updatedAt, lastSyncedAt, needsSync, isOfflineOnly, syncStatus
+  - Implement toSqliteMap() and fromSqliteMap() methods
+  - Add validation methods: isValidForOffline(), getValidationErrors()
+  - Implement conflict resolution: mergeWith(), hasConflictWith()
+  - Maintain backward compatibility with existing constructors
+  example: |
+
+    ```dart
+    class EntityModel {
+      // Standard offline fields
+      String? localId;
+      DateTime? createdAt;
+      DateTime? updatedAt; 
+      DateTime? lastSyncedAt;
+      bool needsSync;
+      bool isOfflineOnly;
+      String syncStatus; // 'pending', 'syncing', 'synced', 'error'
+      
+      Map<String, dynamic> toSqliteMap();
+      factory EntityModel.fromSqliteMap(Map<String, dynamic> map);
+      bool isValidForOffline();
+      EntityModel mergeWith(EntityModel other);
+    }
+    ```
+
+## Rule 4: OfflineService Architecture
+
+- description: |
+    The OfflineService must be implemented as a singleton that composes specialized services for modularity. All sync operations go through the queue system with proper error handling and retry logic.
+  applies_to:
+  - lib/services/offline_service.dart
+  policy:
+  - Use singleton pattern for service instantiation
+  - Compose specialized services for each entity type (composition over inheritance)
+  - All initialization must be explicit via initialize() method
+  - Expose sync methods for each entity type via composition
+  - All sync operations go through queue system
+  - Notify listeners on state changes for UI reactivity
+  - Provide progress streams for long-running syncs
+  - Handle connectivity changes and retries robustly
+  example: |
+
+    ```dart
+    class OfflineService extends ChangeNotifier {
+      static final OfflineService _instance = OfflineService._internal();
+      factory OfflineService() => _instance;
+      OfflineService._internal();
+      
+      Future<void> _processQueueItem(Map<String, dynamic> item) async {
+        switch (item['type']) {
+          case 'contact_create':
+          case 'contact_update':
+          case 'contact_delete':
+            await _processContactSync(item);
+            break;
+        }
+      }
+    }
+    ```
+
+## Rule 5: Provider Offline Enhancement Pattern
+
+- description: |
+    Enhance existing providers with offline-first logic while maintaining 100% backward compatibility. Use automatic connectivity detection and implement graceful fallback from API to offline data.
+  applies_to:
+  - lib/controllers/*_provider.dart
+  policy:
+  - Implement offline-first logic: check offline data first, then API
+  - Use ConnectivityService for automatic offline detection (no manual flags)
+  - Maintain zero breaking changes to existing APIs
+  - Implement API failure → offline data loading fallback
+  - Cache online data offline automatically
+  - Add entities to sync queue when saving offline
+  - Use dual-mode save: online + offline queue
+  example: |
+
+    ```dart
+    class EntityProvider extends ChangeNotifier {
+      bool get isOffline => !connectivityService.isConnected;
+      
+      Future<void> fetchEntities() async {
+        try {
+          if (connectivityService.isConnected) {
+            await _fetchFromAPI();
+            await _cacheDataOffline();
+          } else {
+            await _loadFromOffline();
+          }
+        } catch (e) {
+          await _loadFromOffline(); // Fallback
+        }
+      }
+    }
+    ```
+
+## Rule 6: Translation Pattern
+
+- description: |
+    All offline features must provide bilingual support (Arabic and English) with context-specific messages following established naming conventions.
+  applies_to:
+  - assets/translations/en-US.json
+  - assets/translations/ar-SA.json
+  policy:
+  - ALWAYS provide both Arabic and English translations
+  - Use context-specific messages for different operations (save, update, sync, error)
+  - Follow consistent key naming: offline_{entity}_{action}_{state}
+  - Include both success and error state messages
+  example: |
+
+    ```json
+    {
+      "offline_contact_save_success": "Contact saved offline",
+      "offline_contact_save_success_ar": "تم حفظ جهة الاتصال دون اتصال",
+      "offline_contact_sync_pending": "Contact will sync when online",
+      "offline_contact_sync_pending_ar": "سيتم مزامنة جهة الاتصال عند الاتصال"
+    }
+    ```
+
+## Rule 7: Performance and Quality Requirements
+
+- description: |
+    All offline implementations must meet performance benchmarks and quality gates before being marked as complete.
+  applies_to:
+  - All offline-related files
+  policy:
+  - Database operations must complete in <200ms
+  - Test all migration paths from previous versions
+  - Test offline operations with network disconnected
+  - Test sync scenarios with conflicts and errors
+  - Validate data consistency across online/offline modes
+  - Ensure no breaking changes to existing APIs
+  - Verify bilingual translations are complete
+  - Test error handling for all edge cases
+
+## Rule 8: Architecture Consistency
+
+- description: |
+    When adding offline support for new entities, follow the exact same patterns established in previous phases to maintain architectural consistency.
+  applies_to:
+  - All files when adding new entity offline support
+  policy:
+  - Follow same database table structure pattern (standard offline columns)
+  - Use same offline model field naming conventions
+  - Integrate with existing OfflineService queue system
+  - Use same provider enhancement pattern (offline-first logic)
+  - Follow same error handling approach (ContactErrorHandler pattern)
+  - Maintain same translation key conventions
+  - Use same performance optimization techniques (indexing, caching)
+  - Follow same sync conflict resolution strategies

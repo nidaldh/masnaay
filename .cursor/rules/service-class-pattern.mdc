@@ -1,0 +1,165 @@
+# Service Class Creation Pattern
+
+## Overview
+
+This rule defines the standard pattern for creating service classes that handle API operations with consistent error handling using the `ApiErrorHandlerMixin` and proper internationalization support.
+
+## Class Structure
+
+```dart
+class YourService with ApiErrorHandlerMixin {
+  // All methods follow this pattern
+}
+```
+
+## Method Pattern
+
+All service methods should follow this structure using the generic helper method:
+
+```dart
+static Future<({ReturnType? data, FailedResponseModel? error})> methodName() async {
+  return _handleApiCall<ReturnType>(
+    apiCall: () async {
+      // API call using ApiClient
+      final response = await ApiClient.method(uri, data, isAuth: true);
+      return YourModel.fromJson(response.data);
+    },
+    operationName: 'operation name',
+    notFoundMessage: 'not_found_key'.tr(),
+    serverErrorMessage: 'server_error_key'.tr(),
+    networkErrorMessage: 'network_error_key'.tr(),
+  );
+}
+```
+
+## Generic Helper Method
+
+All services should include this generic helper method for consistent error handling:
+
+```dart
+/// Generic helper method to handle API calls with consistent error handling
+static Future<({T? data, FailedResponseModel? error})> _handleApiCall<T>({
+  required Future<T> Function() apiCall,
+  required String operationName,
+  String? notFoundMessage,
+  String? serverErrorMessage,
+  String? networkErrorMessage,
+}) async {
+  try {
+    final data = await apiCall();
+    return (data: data, error: null);
+  } catch (e) {
+    debugPrint('Error in $operationName: ${e.toString()}');
+
+    final instance = YourService();
+    final failedResponse = instance.handleApiError(
+      e,
+      '${operationName.replaceAll(' ', '_')}_failed'.tr(),
+      notFoundMessage: notFoundMessage,
+      serverErrorMessage: serverErrorMessage,
+      networkErrorMessage: networkErrorMessage,
+    );
+
+    return (data: null, error: failedResponse);
+  }
+}
+```
+
+## Generic Function Example
+
+Here's how a typical service method should look like using the generic helper:
+
+```dart
+static Future<({YourModel? data, FailedResponseModel? error})> getById(dynamic id) async {
+  return _handleApiCall<YourModel>(
+    apiCall: () async {
+      // API call using ApiClient
+      final response = await ApiClient.get(
+        '$_baseUri/$id',
+        isAuth: true,
+      );
+      return YourModel.fromJson(response.data['item']);
+    },
+    operationName: 'get by id',
+    notFoundMessage: 'resource_not_found'.tr(),
+    serverErrorMessage: 'server_error'.tr(),
+    networkErrorMessage: 'network_error'.tr(),
+  );
+}
+```
+
+### Key Components
+
+1. **Return Type**: `({YourModel? data, FailedResponseModel? error})` - Record type for type safety
+2. **Generic Call**: `_handleApiCall<YourModel>()` - Generic helper method
+3. **API Call**: `apiCall: () async { ... }` - Lambda function containing the actual API logic
+4. **Operation Name**: Descriptive name that converts to translation key
+5. **Error Messages**: Translation keys for different error scenarios
+6. **Authentication**: `isAuth: true` for protected endpoints
+
+### Method Variations
+
+- **Get All**: Change return type to `List<YourModel>` and handle list responses
+- **Create/Update**: Use `ApiClient.post()` or `ApiClient.put()` with data parameter
+- **Delete**: Change return type to `bool` and return success status
+- **Filtering**: Add query parameters to the API call for search/filter operations
+
+## Translation Keys
+
+All error messages should use translation keys from `common.json`:
+
+### Common Error Keys (add to `assets/translations/{locale}/common.json`)
+
+```json
+{
+  "operation_failed": "Failed to perform operation",
+  "resource_not_found": "Resource not found",
+  "server_error": "Server error occurred",
+  "network_error": "Network error occurred",
+  "validation_failed": "Validation failed",
+  "no_data_found": "No data found"
+}
+```
+
+### Service-Specific Error Keys
+
+For service-specific errors, add keys following this pattern:
+
+```json
+{
+  "request_otp_failed": "Failed to request OTP",
+  "verify_otp_failed": "Failed to verify OTP",
+  "logout_failed": "Failed to logout",
+  "phone_not_found": "Phone number not found",
+  "invalid_otp": "Invalid OTP or phone number",
+  "session_not_found": "Session not found"
+}
+```
+
+## Key Principles
+
+1. **Static Methods**: All methods should be static for easy access
+2. **Record Return Types**: Use `({ReturnType? data, FailedResponseModel? error})` for type safety
+3. **Generic Helper Method**: Use `_handleApiCall<T>()` for consistent error handling
+4. **Translation Support**: All error messages should use `.tr()` with keys from `common.json`
+5. **Authentication**: Set `isAuth: true` for authenticated endpoints, `false` for public endpoints
+6. **Debug Logging**: Use `debugPrint` for error logging
+7. **Operation Names**: Use descriptive operation names that convert to translation keys
+8. **Error Message Keys**: Use existing keys from `common.json` when possible
+
+## Example Implementation
+
+Reference the [auth_service.dart](mdc:lib/services/auth_service.dart) for a complete implementation example that follows this pattern.
+
+## Error Handler Mixin
+
+The service uses the [api_error_handler_mixin.dart](mdc:lib/mixin/api_error_handler_mixin.dart) for consistent error handling across all API operations.
+
+## Benefits of This Pattern
+
+1. **DRY Principle**: Eliminates code duplication through the generic helper method
+2. **Consistent Error Handling**: All methods handle errors the same way
+3. **Internationalization**: Built-in support for multi-language error messages
+4. **Type Safety**: Generic methods ensure type safety
+5. **Maintainability**: Single point of change for error handling logic
+6. **Reusability**: Easy to add new methods following the same pattern
