@@ -1,0 +1,248 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mahaly/auth_provider.dart';
+import 'package:mahaly/const/common.dart';
+import 'package:mahaly/const/router.dart';
+import 'package:mahaly/controllers/contact_provider.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mahaly/controllers/sales_report_provider.dart';
+import 'package:mahaly/controllers/warehouse_provider.dart';
+import 'package:mahaly/providers/expense_provider.dart';
+import 'package:mahaly/providers/product_provider.dart';
+import 'package:mahaly/providers/purchase_provider.dart';
+import 'package:mahaly/providers/report_provider.dart';
+import 'package:mahaly/providers/product_transformation_provider.dart';
+import 'package:mahaly/providers/reservation_provider.dart';
+import 'package:mahaly/providers/sales_provider.dart';
+import 'package:mahaly/providers/permission_provider.dart';
+import 'package:mahaly/services/connectivity_service.dart';
+import 'package:mahaly/services/offline_service.dart';
+import 'package:mahaly/utils/api_client.dart';
+import 'package:mahaly/utils/offline_feature_helper.dart';
+import 'package:mahaly/utils/user_manager.dart';
+import 'package:mahaly/utils/offline_permission_service.dart';
+import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:mahaly/const/app_theme.dart';
+
+// Conditionally import web plugins
+
+// Global variables to maintain state across hot reloads
+bool _initialized = false;
+GoRouter? _appRouter;
+
+Future<void> _initializeOfflineServices() async {
+  final offlineService = OfflineService();
+  await offlineService.initialize();
+
+  // Initialize connectivity service if offline features are enabled
+  final connectivityService = ConnectivityService();
+  await connectivityService.initialize();
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+  await ApiClient.initialize();
+  await UserManager.initialize();
+
+  try {
+    if (OfflineFeatureHelper.shouldInitializeOfflineServices()) {
+      await _initializeOfflineServices();
+      if (OfflineFeatureHelper.shouldEnableDebugLogs('offline')) {
+        print('Offline services initialized successfully');
+      }
+    } else {
+      if (OfflineFeatureHelper.shouldEnableDebugLogs('offline')) {
+        print('Offline services disabled by configuration');
+      }
+    }
+  } catch (e) {
+    if (kDebugMode) {
+      print('Error initializing offline services: $e');
+    }
+    // Continue app startup even if offline services fail
+  }
+
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
+  // configureWebSettings();
+
+  final providers = [
+    ChangeNotifierProvider(create: (_) => AuthProvider()),
+    ChangeNotifierProvider(create: (_) => PermissionProvider()),
+    ChangeNotifierProvider(create: (context) => ProductProvider()),
+    ChangeNotifierProvider(create: (_) => ReportProvider(), lazy: true),
+    ChangeNotifierProvider(create: (_) => SalesReportProvider()),
+    ChangeNotifierProvider(create: (_) => ContactProvider()),
+    ChangeNotifierProvider(create: (_) => PurchaseProvider()),
+    ChangeNotifierProvider(create: (_) => WarehouseProvider(), lazy: true),
+    ChangeNotifierProvider(create: (context) => SalesProvider(), lazy: false),
+    ChangeNotifierProvider(create: (context) => ExpenseProvider(), lazy: true),
+    ChangeNotifierProvider(
+        create: (context) => ReservationProvider(), lazy: false),
+    ChangeNotifierProvider(
+        create: (context) => ProductTransformationProvider(), lazy: true),
+    // Add offline service provider
+    ChangeNotifierProvider(create: (_) => OfflineService()),
+  ];
+
+  if (OfflineFeatureHelper.shouldInitializeOfflineServices()) {
+    providers.addAll([
+      ChangeNotifierProvider(create: (_) => ConnectivityService()),
+      ChangeNotifierProvider(create: (_) => OfflineService()),
+    ]);
+
+    if (OfflineFeatureHelper.shouldEnableDebugLogs('offline')) {
+      print('Offline providers registered');
+    }
+  } else {
+    if (OfflineFeatureHelper.shouldEnableDebugLogs('offline')) {
+      print('Offline providers skipped - offline features disabled');
+    }
+  }
+
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [
+        Locale('ar', 'SA'),
+        Locale('en', 'US'),
+      ],
+      path: 'assets/translations',
+      startLocale: const Locale('ar', 'SA'),
+      fallbackLocale: const Locale('ar', 'SA'),
+      // Wrap MyApp with MultiProvider at the top level
+      child: MultiProvider(
+        providers: providers,
+        child: const MyApp(),
+      ),
+    ),
+  );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // Static method to initialize app with context
+  static Future<void> initializeWithContext(BuildContext context) async {
+    if (_initialized) return;
+
+    try {
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      final permissionProvider =
+          Provider.of<PermissionProvider>(context, listen: false);
+      final offlineService =
+          Provider.of<OfflineService>(context, listen: false);
+
+      await authProvider.tryAutoLogin(context);
+
+      // Ensure permissions are loaded if the user is logged in
+      if (authProvider.isLoggedIn) {
+        if (!permissionProvider.isInitialized) {
+          await Future.doWhile(() async {
+            if (permissionProvider.isInitialized) {
+              return false; // Stop waiting
+            }
+            await Future.delayed(const Duration(milliseconds: 100));
+            return true; // Continue waiting
+          });
+        }
+      }
+
+      // Initialize offline permission service after both providers are ready
+      try {
+        OfflinePermissionService()
+            .initialize(permissionProvider, offlineService);
+        if (kDebugMode) {
+          print('OfflinePermissionService initialized successfully');
+        }
+      } catch (e) {
+        if (kDebugMode) {
+          print('Error initializing OfflinePermissionService: $e');
+        }
+        // Continue app startup even if offline permission service fails
+      }
+
+      // Mark initialization as complete
+      _initialized = true;
+    } catch (e) {
+      print('Error during app initialization: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      // Create a new future each time but only actually initialize once
+      future: initializeWithContext(context),
+      builder: (context, snapshot) {
+        // Always show the main app UI after initialization or if already initialized
+        if (_initialized || snapshot.connectionState == ConnectionState.done) {
+          // Create router only once and store it in global variable
+          if (_appRouter == null) {
+            _appRouter = createRouter(context);
+            setGlobalRouter(_appRouter!);
+          }
+
+          Size size = const Size(360, 690);
+          if (kIsWeb) {
+            size = const Size(1920, 1080);
+          } else {
+            if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+              size = const Size(1920, 1080);
+            }
+          }
+
+          return ScreenUtilSingleton(
+            options: ScreenUtilOptions(
+              enable: true,
+              designSize: size,
+              flipSizeWhenLandscape: true,
+            ),
+            child: MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              title: appTitle,
+              routerConfig: _appRouter,
+              locale: context.locale,
+              supportedLocales: context.supportedLocales,
+              localizationsDelegates: [
+                ...context.localizationDelegates,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              theme: appTheme,
+            ),
+          );
+        }
+
+        // Show loading while initializing
+        if (snapshot.hasError) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            home: Scaffold(
+              body: Center(
+                  child: Text('Initialization error: ${snapshot.error}')),
+            ),
+          );
+        }
+
+        // Loading state
+        return const MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          ),
+        );
+      },
+    );
+  }
+}
