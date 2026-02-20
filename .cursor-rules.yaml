@@ -1,0 +1,10 @@
+# Cursor Rules for Database Migration
+
+- description: |
+    When adding new tables or columns to the SQLite database, always bump the database version in openDatabase and add the appropriate migration logic in the _onUpgrade method. This ensures that existing users receive the new schema without data loss or errors.
+  applies_to:
+    - lib/utils/database_helper.dart
+  policy:
+    - Always increment the version number when schema changes.
+    - Add table/index creation or ALTER TABLE statements in _onUpgrade for the new version.
+    - Example: The contacts table and its indexes are created in the version 4 migration (oldVersion < 4). 

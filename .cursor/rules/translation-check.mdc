@@ -1,0 +1,101 @@
+---
+name: Translation Key Check
+description:
+globs:
+alwaysApply: true
+---
+
+# Translation Key Check Rule
+
+## Overview
+Before adding new translation keys, always check if the text already exists in the Arabic translation directory (`assets/translations/ar/`) to avoid duplication and maintain consistency.
+
+## Translation File Structure
+The project uses domain-based translation files organized in `assets/translations/{locale}/`:
+- `common.json` - General UI elements, navigation, buttons
+- `auth.json` - Authentication, login, password reset
+- `dashboard.json` - Dashboard overview, statistics
+- `products.json` - Product management, inventory
+- `sales.json` - Sales operations, cart, invoices
+- `purchases.json` - Purchase operations, vendor invoices
+- `expenses.json` - Expense management, categories
+- `reports.json` - All reporting features
+- `contacts.json` - Customer management
+- `vendors.json` - Vendor management
+- `reservations.json` - Reservation system
+- `returns.json` - Return management
+- `checks.json` - Check management
+- `cash.json` - Cashier operations, cash flow
+- `payments.json` - Payment processing
+- `orders.json` - Order management
+- `transactions.json` - Transaction handling
+- `permissions.json` - User permissions
+- `operations.json` - General operations
+- `validation.json` - Form validation messages
+- `errors.json` - Error messages, network errors
+
+## Common Existing Keys to Reuse
+
+### From `common.json`:
+- `"all": "الكل"` - Use for "all" filter options
+- `"total": "الإجمالي"` - Use for total amounts
+- `"cancel": "إلغاء"` - Use for cancel buttons
+- `"confirm": "تأكيد"` - Use for confirm buttons
+- `"clearButtonText": "تحصيل"` - Use for clear actions
+- `"bounceButtonText": "ارتجاع"` - Use for bounce actions
+
+### From `reports.json`:
+- `"amount": "المبلغ"` - Use for amount labels
+- `"monthLabel": "الشهر: {}"` - Use for month grouping
+
+### From `contacts.json`:
+- `"customerLabel": "الزبون:"` - Use for customer labels
+
+### From `orders.json`:
+- `"total": "الإجمالي"` - Use for total amounts
+
+## Check Process
+1. **Search for exact Arabic text** in all translation files
+2. **Search for similar English keys** that might already exist
+3. **Check domain-appropriate files** first (e.g., check `checks.json` for check-related text)
+4. **Use existing keys** when found instead of creating duplicates
+
+## Commands to Use
+```bash
+# Search for Arabic text in all translation files
+grep -r "النص العربي" assets/translations/ar/
+
+# Search for English key in all translation files
+grep -r "keyName" assets/translations/ar/
+
+# Search for English key in all translation files
+grep -r "keyName" assets/translations/en/
+
+# Search in specific domain file
+grep "keyName" assets/translations/ar/checks.json
+```
+
+## Examples of Reusable Keys Found
+- `"all"` → Use `'all'.tr()` instead of creating new "all" key
+- `"total"` → Use `'total'.tr()` instead of creating new "total" key
+- `"amount"` → Use `'amount'.tr()` instead of creating new "amountLabel" key
+- `"customerLabel"` → Use `'customerLabel'.tr()` instead of creating new customer label
+- `"clearButtonText"` → Use `'clearButtonText'.tr()` instead of creating new clear button text
+- `"bounceButtonText"` → Use `'bounceButtonText'.tr()` instead of creating new bounce button text
+- `"cancel"` → Use `'cancel'.tr()` instead of creating new "cancelButton" key
+- `"confirm"` → Use `'confirm'.tr()` instead of creating new "confirmButton" key
+
+## Best Practices
+1. **Always search first** before adding new translation keys
+2. **Use existing keys** when they match the intended meaning
+3. **Add to appropriate domain file** when new keys are needed
+4. **Maintain consistency** in key naming conventions
+5. **Update both English and Arabic** translation files together
+6. **Test translations** in both locales after changes
+
+## Common Patterns to Avoid
+- ❌ Creating `"all"` when `"all"` already exists in `common.json`
+- ❌ Creating `"total"` when `"total"` already exists in `orders.json`
+- ❌ Creating `"amountLabel"` when `"amount"` already exists in `reports.json`
+- ❌ Creating `"cancelButton"` when `"cancel"` already exists in `common.json`
+- ❌ Creating `"confirmButton"` when `"confirm"` already exists in `common.json`

@@ -1,0 +1,10 @@
+{
+  "userPermissionsManagementTitle": "إدارة صلاحيات المستخدمين",
+  "userListScreenTitle": "صلاحيات المستخدمين",
+  "editPermissionsButton": "تعديل الصلاحيات",
+  "editPermissionsForUserTitle": "تعديل صلاحيات {userName}",
+  "permissionsUpdatedSuccess": "تم تحديث الصلاحيات بنجاح.",
+  "otherPermissions": "صلاحيات أخرى",
+  "permissionGroupTitle": "صلاحيات {feature}",
+  "noPermissionsInGroup": "لا توجد صلاحيات في هذه المجموعة"
+}

@@ -1,0 +1,17 @@
+{
+  "cashPayment": "Cash Payment",
+  "cashAmount": "Cash Amount",
+  "enterCashAmount": "Enter cash amount",
+  "cashTypeCash": "Cash",
+  "cashTypeExpense": "Expense",
+  "cashTypeIncoming": "Incoming payment",
+  "cashTypeOutgoing": "Outgoing payment",
+  "cashTypeSales": "Sales",
+  "cashDetailExpense": "Payment for {}",
+  "cashDetailFromContact": "Cash from {}",
+  "cashDetailToContact": "Cash to {}",
+  "cashDetailFromOrder": "Cash from order no. {}",
+  "cashDetailPayableCheck": "Settling check no. {}",
+  "cashDetailReceivableCheck": "Cashing check no. {}",
+  "cashDetailGeneral": "General cash transaction"
+} 
