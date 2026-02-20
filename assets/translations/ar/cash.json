@@ -1,0 +1,16 @@
+{
+  "cashPayment": "الدفع النقدي",
+  "cashAmount": "المبلغ النقدي",
+  "enterCashAmount": "أدخل المبلغ النقدي",
+  "cashTypeCash": "نقد",
+  "cashTypeExpense": "مصروف",
+  "cashTypeIncoming": "دفعة واردة",
+  "cashTypeOutgoing": "دفعة صادرة",
+  "cashTypeSales": "مبيعات",
+  "cashDetailExpense": "دفع ل {}",
+  "cashDetailFromContact": "نقد من {}",
+  "cashDetailFromOrder": "نقد من الطلبية رقم {}",
+  "cashDetailPayableCheck": "تسديد شيك رقم {}",
+  "cashDetailReceivableCheck": "صرف شيك رقم {}",
+  "cashDetailGeneral": "معاملة نقدية عامة"
+}
