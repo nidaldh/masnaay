@@ -1,0 +1,10 @@
+{
+  "userPermissionsManagementTitle": "User Permissions Management",
+  "userListScreenTitle": "User Permissions",
+  "editPermissionsButton": "Edit Permissions",
+  "editPermissionsForUserTitle": "Edit Permissions for {userName}",
+  "permissionsUpdatedSuccess": "Permissions updated successfully.",
+  "otherPermissions": "Other Permissions",
+  "permissionGroupTitle": "Permissions for {feature}",
+  "noPermissionsInGroup": "No permissions in this group"
+} 
