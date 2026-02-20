@@ -1,0 +1,4 @@
+enum PaymentEnum {
+  cash,
+  checks,
+}
