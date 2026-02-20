@@ -1,0 +1,260 @@
+---
+alwaysApply: true
+---
+# Flutter 3.35/3.38 Best Practices Rule
+
+This rule establishes best practices based on Flutter 3.35 and 3.38 releases, ensuring the codebase follows the latest framework recommendations and leverages new features for optimal development efficiency and code quality.
+
+## 1. Dart 3.10 Dot Shorthand Syntax
+
+### Rule: Use Dot Shorthands for Static Member Access
+
+**When to use**: When accessing static members of enums, classes, or constants where the type can be inferred.
+
+**Examples**:
+
+```dart
+// Instead of
+MainAxisAlignment.start
+CrossAxisAlignment.center
+TextAlign.left
+
+// Use
+.start
+.center
+.left
+```
+
+**Context-aware usage**: Dot shorthands work when the type can be inferred from context:
+- In widget constructors: `mainAxisAlignment: .start`
+- In switch expressions: `case .start:`
+- In enum comparisons: `if (alignment == .start)`
+
+**When NOT to use**: When type inference is ambiguous or when it reduces code clarity.
+
+## 2. Web Development Best Practices
+
+### Stateful Hot Reload on Web
+
+- **Default behavior**: Stateful hot reload is enabled by default in Flutter 3.35+
+- **Best practice**: Utilize this feature during web development to maintain app state during hot reload
+- **Note**: No configuration needed - it's automatic
+
+### WebAssembly (Wasm) Preparation
+
+- **Dry runs**: Flutter 3.35+ performs Wasm compatibility checks during JavaScript builds
+- **Best practice**: Address any Wasm warnings during development to prepare for future Wasm default
+- **Action**: Monitor build output for Wasm compatibility warnings and fix issues proactively
+
+### Web Server Configuration
+
+- **File**: Use `webdevconfig.yaml` for web development settings (Flutter 3.38+)
+- **Configuration**: Specify host, port, certification, and headers in configuration file
+- **Best practice**: Use configuration file instead of command-line flags for consistency
+
+## 3. Widget Previews
+
+### Experimental Feature (Flutter 3.35+)
+
+- **Purpose**: Visualize and test widgets in isolation
+- **Use cases**: 
+  - Building component libraries
+  - Testing widgets across different screen sizes
+  - Testing themes and text scales
+  - Design system development
+- **Best practice**: Integrate Widget Previews into development workflow for UI consistency
+
+## 4. Accessibility Enhancements
+
+### New Accessibility Widgets
+
+- **SemanticsLabelBuilder**: Use for dynamic semantic labels
+- **SliverEnsureSemantics**: Use in sliver lists for proper semantics
+- **Best practice**: Incorporate these widgets to improve screen reader support
+
+### Web Semantics
+
+- **Enhancement**: Richer web semantics in Flutter 3.35+
+- **Best practice**: Test with screen readers on web platform
+- **RTL Support**: Improved right-to-left language support
+
+### Implementation Guidelines
+
+- Always provide semantic labels for interactive widgets
+- Test accessibility with screen readers on all platforms
+- Use `Semantics` widget when custom widgets need accessibility support
+
+## 5. Platform Requirements and Updates
+
+### Android
+
+- **Minimum SDK**: API 24 (Android 7) - Flutter 3.35+
+- **Gradle**: Ensure Gradle, Android Gradle Plugin, and Java versions meet requirements
+- **SensitiveContent Widget**: Use for API 35+ to protect user data during screen sharing
+- **Best practice**: Verify `minSdkVersion` in `android/app/build.gradle` meets requirements
+
+### iOS
+
+- **Platform Support**: iOS 26, Xcode 26, macOS 26 (Flutter 3.38+)
+- **UIScene Lifecycle**: Apple-mandated UIScene lifecycle support required
+- **Migration**: Update iOS apps to use UIScene lifecycle
+- **Best practice**: Test on latest iOS versions and update lifecycle code
+
+## 6. Material 3 Component Updates
+
+### Theme Normalization
+
+- **Change**: Material 3 alignment for consistent theming
+- **Impact**: Component themes normalized across Material widgets
+- **Best practice**: Review and update custom themes to align with Material 3
+
+### Radio Widget Redesign
+
+- **New Widget**: `RadioGroup` widget introduced for better accessibility
+- **Migration**: Consider migrating from `Radio` to `RadioGroup` for new code
+- **Best practice**: Use `RadioGroup` for radio button groups
+
+## 7. Code Quality and Analysis
+
+### Analysis Server Performance
+
+- **Improvement**: `dart analyze` and `dart fix` run up to 50% faster (Flutter 3.35+)
+- **Best practice**: Run analysis regularly during development
+- **Tool**: Use `mcp_dart_analyze_files` for comprehensive analysis
+
+### Linting
+
+- **Package**: Use `flutter_lints` ^6.0.0 or later
+- **Best practice**: Keep linting rules up to date and address all warnings
+- **Tool**: Use `mcp_dart_dart_fix` for automatic fixes
+
+## 8. Development Workflow
+
+### AI-Assisted Development
+
+- **MCP Server**: Dart and Flutter MCP Server is stable (Flutter 3.35+)
+- **Benefits**: Enhanced AI code completion, error fixes, boilerplate automation
+- **Best practice**: Leverage AI tools for code generation and error resolution
+- **Tool**: Prefer `mcp_dart_*` tools over standard Flutter commands
+
+### Hot Reload
+
+- **Web**: Stateful hot reload enabled by default
+- **Mobile**: Continue using standard hot reload workflow
+- **Best practice**: Utilize hot reload for rapid iteration
+
+## 9. Breaking Changes and Deprecations
+
+### Component Theme Normalization
+
+- **Action**: Review custom themes and update to Material 3 standards
+- **Impact**: Some theme properties may have changed
+
+### Radio Widget
+
+- **Action**: Consider migrating to `RadioGroup` for new implementations
+- **Impact**: Better accessibility and grouping support
+
+### 32-bit x86 Architecture
+
+- **Deprecation**: 32-bit x86 architecture deprecated
+- **Impact**: Mainly affects older x86 Android emulators
+- **Action**: Use 64-bit emulators and devices
+
+## 10. Dependency Management
+
+### SDK Requirements
+
+- **Dart SDK**: Ensure SDK version supports required features
+- **Current project**: Using `sdk: '>=3.4.3 <4.0.0'` - consider updating to `>=3.10.0` for dot shorthands
+- **Best practice**: Keep SDK version updated to access latest features
+
+### Package Updates
+
+- **Regular updates**: Keep dependencies up to date
+- **Tool**: Use `mcp_dart_pub` for package management
+- **Best practice**: Review `flutter pub outdated` regularly
+
+## Implementation Checklist
+
+When writing new code or refactoring:
+
+- [ ] Use dot shorthands where type can be inferred
+- [ ] Address Wasm compatibility warnings for web builds
+- [ ] Include accessibility widgets (`SemanticsLabelBuilder`, `SliverEnsureSemantics`) where appropriate
+- [ ] Verify Android minSdkVersion meets API 24 requirement
+- [ ] Test on latest iOS versions with UIScene lifecycle
+- [ ] Use Material 3 theme standards
+- [ ] Consider `RadioGroup` for radio button groups
+- [ ] Run analysis before committing code
+- [ ] Use MCP tools for development tasks
+- [ ] Test accessibility with screen readers
+
+## Code Examples
+
+### Dot Shorthands
+
+```dart
+// Good: Using dot shorthand
+Column(
+  mainAxisAlignment: .start,
+  crossAxisAlignment: .center,
+  children: [
+    Text('Hello', textAlign: .left),
+  ],
+)
+
+// Also good: When type is clear from context
+switch (alignment) {
+  case .start:
+    return Container();
+  case .center:
+    return Container();
+  case .end:
+    return Container();
+}
+```
+
+### Accessibility
+
+```dart
+// Good: Using SemanticsLabelBuilder
+SemanticsLabelBuilder(
+  builder: (context, selected) => Text(selected ? 'Selected' : 'Not selected'),
+)
+
+// Good: Using SliverEnsureSemantics
+CustomScrollView(
+  slivers: [
+    SliverEnsureSemantics(
+      child: SliverList(...),
+    ),
+  ],
+)
+```
+
+### RadioGroup
+
+```dart
+// Good: Using RadioGroup for radio buttons
+RadioGroup<String>(
+  selected: selectedValue,
+  onChanged: (value) => setState(() => selectedValue = value),
+  options: [
+    RadioOption(value: 'option1', label: 'Option 1'),
+    RadioOption(value: 'option2', label: 'Option 2'),
+  ],
+)
+```
+
+## Maintenance
+
+- Regularly review Flutter release notes for new features
+- Update SDK version to access latest features
+- Test compatibility with new platform requirements
+- Keep dependencies up to date
+- Monitor deprecation warnings and plan migrations
+
+---
+
+*This rule ensures the codebase follows Flutter 3.35/3.38 best practices and leverages the latest framework features for optimal development efficiency and code quality.*

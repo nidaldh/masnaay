@@ -1,0 +1,38 @@
+{
+  "storeStatusTitle": "Store Status",
+  "currentStatus": "Current Status",
+  "lastUpdated": "Last Updated",
+  "statusPending": "Pending Review",
+  "statusSuspended": "Suspended",
+  "statusOverdue": "Payment Overdue",
+  "statusActive": "Active",
+  
+  "pendingTitle": "Store Under Review",
+  "pendingMessage": "Your store is currently under review. We'll notify you once the review is complete.",
+  "pendingTimeline": "Review typically takes 1-3 business days",
+  "pendingRequiredDocs": "Required Documents",
+  "pendingContactSupport": "Contact Support",
+  
+  "suspendedTitle": "Store Suspended",
+  "suspendedMessage": "Your store has been suspended. Please contact support for more information.",
+  "suspendedReason": "Reason for Suspension",
+  "suspendedSteps": "Steps to Resolve",
+  "suspendedAppeal": "Appeal Process",
+  
+  "overdueTitle": "Payment Overdue",
+  "overdueMessage": "Your store subscription payment is overdue. Please pay the overdue payment to continue using this application.",
+  "overdueAmount": "Amount Due",
+  "overdueDueDate": "Due Date",
+  "overdueGracePeriod": "Grace Period",
+  "overdueMakePayment": "Make Payment",
+  
+  "actionContactSupport": "Contact Support",
+  "actionUpdateInfo": "Update Information",
+  "actionMakePayment": "Make Payment",
+  "actionRefreshStatus": "Refresh Status",
+  "actionGoHome": "Go to Home",
+  
+  "supportEmail": "support@mahaly.com",
+  "supportPhone": "+966 50 123 4567",
+  "supportHours": "Sunday - Thursday, 9 AM - 6 PM"
+}

@@ -1,0 +1,113 @@
+{
+  "errors": [],
+  "warnings": [
+    "Missing Translations - reports/ar-SA_only: 13 items",
+    "Missing Translations - vendors/ar-SA_only: 5 items",
+    "Missing Translations - common/ar-SA_only: 309 items",
+    "Missing Translations - common/en-US_only: 6 items",
+    "Missing Translations - purchases/ar-SA_only: 3 items",
+    "Missing Translations - purchases/en-US_only: 1 items",
+    "Missing Translations - checks/ar-SA_only: 5 items",
+    "Missing Translations - reservations/ar-SA_only: 4 items",
+    "Missing Translations - sales/ar-SA_only: 13 items",
+    "Missing Translations - payments/ar-SA_only: 10 items",
+    "Missing Translations - products/ar-SA_only: 13 items",
+    "Missing Translations - auth/ar-SA_only: 1 items",
+    "Missing Translations - cash/ar-SA_only: 9 items",
+    "Missing Translations - expenses/ar-SA_only: 4 items",
+    "Missing Translations - contacts/ar-SA_only: 3 items"
+  ],
+  "info": [
+    "Duplicate Keys: No issues found",
+    "Duplicate Values: No issues found",
+    "JSON Validity: No issues found",
+    "Empty Files: No issues found",
+    "Key Naming Conventions: No issues found"
+  ],
+  "statistics": {
+    "total_features": 15,
+    "total_keys": 1349,
+    "total_values": 874,
+    "feature_breakdown": {
+      "reports": {
+        "ar-SA": 16,
+        "en-US": 3,
+        "total": 19
+      },
+      "vendors": {
+        "ar-SA": 11,
+        "en-US": 6,
+        "total": 17
+      },
+      "returns": {
+        "ar-SA": 9,
+        "en-US": 9,
+        "total": 18
+      },
+      "common": {
+        "ar-SA": 661,
+        "en-US": 358,
+        "total": 1019
+      },
+      "purchases": {
+        "ar-SA": 9,
+        "en-US": 7,
+        "total": 16
+      },
+      "checks": {
+        "ar-SA": 11,
+        "en-US": 6,
+        "total": 17
+      },
+      "reservations": {
+        "ar-SA": 5,
+        "en-US": 1,
+        "total": 6
+      },
+      "sales": {
+        "ar-SA": 32,
+        "en-US": 19,
+        "total": 51
+      },
+      "payments": {
+        "ar-SA": 18,
+        "en-US": 8,
+        "total": 26
+      },
+      "validation": {
+        "ar-SA": 8,
+        "en-US": 8,
+        "total": 16
+      },
+      "products": {
+        "ar-SA": 32,
+        "en-US": 19,
+        "total": 51
+      },
+      "auth": {
+        "ar-SA": 8,
+        "en-US": 7,
+        "total": 15
+      },
+      "cash": {
+        "ar-SA": 10,
+        "en-US": 1,
+        "total": 11
+      },
+      "expenses": {
+        "ar-SA": 15,
+        "en-US": 11,
+        "total": 26
+      },
+      "contacts": {
+        "ar-SA": 22,
+        "en-US": 19,
+        "total": 41
+      }
+    },
+    "language_breakdown": {
+      "ar-SA": 867,
+      "en-US": 482
+    }
+  }
+}
