@@ -1,0 +1,173 @@
+# Dart MCP Usage Rules
+
+## When to Use Dart MCP
+
+- **ALWAYS** prefer dart MCP tools over shell commands when available
+- Use `mcp_dart_*` functions instead of `flutter` or `dart` shell commands
+- Prioritize MCP tools for project management, testing, and analysis
+- The Dart MCP server provides official, maintained tooling for Flutter/Dart development
+
+## Available Dart MCP Tools
+
+### Project Management & Setup
+
+- `mcp_dart_add_roots` - Add project roots for MCP operations (REQUIRED FIRST STEP)
+- `mcp_dart_create_project` - Create new Dart/Flutter projects
+- `mcp_dart_pub` - Run pub commands (add, get, remove, upgrade)
+- `mcp_dart_remove_roots` - Remove project roots when no longer needed
+
+### Code Analysis & Quality
+
+- `mcp_dart_analyze_files` - Analyze entire project for errors, warnings, and lint issues
+- `mcp_dart_dart_fix` - Run `dart fix --apply` to automatically fix common issues
+- `mcp_dart_dart_format` - Run `dart format .` to format all code files
+- `mcp_dart_resolve_workspace_symbol` - Look up symbols in workspace (fuzzy search)
+- `mcp_dart_signature_help` - Get API signature help at cursor position
+- `mcp_dart_hover` - Get hover information and documentation for code
+
+### Development Tools (Flutter Apps)
+
+- `mcp_dart_connect_dart_tooling_daemon` - Connect to Dart tooling daemon for live development
+- `mcp_dart_hot_reload` - Perform hot reload of active Flutter applications
+- `mcp_dart_get_widget_tree` - Get current widget tree from active Flutter app
+- `mcp_dart_get_selected_widget` - Get information about selected widget
+- `mcp_dart_set_widget_selection_mode` - Enable/disable widget selection mode
+- `mcp_dart_get_active_location` - Get current cursor/selection location in editor
+- `mcp_dart_get_runtime_errors` - Get runtime errors from active Flutter app
+
+### Testing & Validation
+
+- `mcp_dart_run_tests` - Run Dart/Flutter tests with comprehensive options
+- `mcp_dart_pub_dev_search` - Search pub.dev for packages and dependencies
+
+## Usage Guidelines
+
+### 1. **Project Setup (REQUIRED)**
+
+```dart
+// Always add project roots first before using any other MCP tools
+mcp_dart_add_roots(roots: [{'uri': 'file:///path/to/project', 'name': 'project_name'}])
+```
+
+### 2. **Code Quality Workflow**
+
+```dart
+// 1. Analyze project for issues
+mcp_dart_analyze_files(random_string: "analyze")
+
+// 2. Apply automatic fixes
+mcp_dart_dart_fix(roots: [{'root': 'file:///path/to/project'}])
+
+// 3. Format code
+mcp_dart_dart_format(roots: [{'root': 'file:///path/to/project'}])
+```
+
+### 3. **Package Management**
+
+```dart
+// Use MCP tool instead of shell commands
+mcp_dart_pub(
+  command: "add", 
+  packageName: "http", 
+  roots: [{'root': 'file:///path/to/project'}]
+)
+
+// Search for packages
+mcp_dart_pub_dev_search(query: "http client")
+```
+
+### 4. **Flutter Development**
+
+```dart
+// Connect to tooling daemon for live development
+mcp_dart_connect_dart_tooling_daemon(uri: "dart_tooling_daemon_uri")
+
+// Hot reload during development
+mcp_dart_hot_reload(clearRuntimeErrors: true)
+
+// Get widget information
+mcp_dart_get_widget_tree(random_string: "get_tree")
+```
+
+### 5. **Testing**
+
+```dart
+// Run tests with options
+mcp_dart_run_tests(
+  roots: [{'root': 'file:///path/to/project'}],
+  testRunnerArgs: {
+    'reporter': 'compact',
+    'concurrency': '4',
+    'timeout': '30s'
+  }
+)
+```
+
+## Fallback Strategy
+
+- **ONLY** use shell commands (`run_terminal_cmd`) when no equivalent MCP tool exists
+- **ALWAYS** document why MCP tools couldn't be used when falling back to shell commands
+- **NEVER** use shell commands for operations that have MCP equivalents
+
+## Common Issues & Solutions
+
+### Issue: "Tool not available" errors
+
+**Solution**: Ensure project roots are added with `mcp_dart_add_roots` first
+
+### Issue: Analysis shows many errors
+
+**Solution**: Use `mcp_dart_dart_fix` to auto-fix common issues, then `mcp_dart_dart_format`
+
+### Issue: Tests failing
+
+**Solution**: Use `mcp_dart_analyze_files` to identify code issues before running tests
+
+### Issue: Hot reload not working
+
+**Solution**: Ensure `mcp_dart_connect_dart_tooling_daemon` is called first
+
+## Best Practices
+
+1. **Always start with `mcp_dart_add_roots`** for any new project
+2. **Use analysis tools regularly** to maintain code quality
+3. **Apply fixes automatically** with `mcp_dart_dart_fix` before manual fixes
+4. **Format code consistently** with `mcp_dart_dart_format`
+5. **Use MCP tools for all package operations** instead of shell commands
+6. **Connect to tooling daemon** for active Flutter development sessions
+
+## Examples
+
+### ✅ Correct Usage
+
+```dart
+// Project setup
+mcp_dart_add_roots(roots: [{'uri': 'file:///Users/user/project', 'name': 'my_app'}])
+
+// Code quality
+mcp_dart_analyze_files(random_string: "check_code")
+mcp_dart_dart_fix(roots: [{'root': 'file:///Users/user/project'}])
+mcp_dart_dart_format(roots: [{'root': 'file:///Users/user/project'}])
+
+// Package management
+mcp_dart_pub(command: "add", packageName: "provider", roots: [{'root': 'file:///Users/user/project'}])
+
+// Testing
+mcp_dart_run_tests(roots: [{'root': 'file:///Users/user/project'}])
+```
+
+### ❌ Avoid
+
+```dart
+// Don't use shell commands when MCP tools exist
+run_terminal_cmd(command: "flutter pub add provider", is_background: false)
+run_terminal_cmd(command: "flutter analyze", is_background: false)
+run_terminal_cmd(command: "flutter test", is_background: false)
+run_terminal_cmd(command: "dart format .", is_background: false)
+```
+
+## Official Documentation
+
+- **Dart MCP Server**: [https://github.com/dart-lang/ai/tree/main/pkgs/dart_mcp_server](https://github.com/dart-lang/ai/tree/main/pkgs/dart_mcp_server)
+- **Dart Language**: [https://dart.dev](https://dart.dev)
+- **Flutter Framework**: [https://flutter.dev](https://flutter.dev)

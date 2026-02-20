@@ -1,0 +1,356 @@
+---
+alwaysApply: true
+---
+# Dart MCP Tool Usage Guidelines
+
+This rule establishes the preferred usage of Dart Model Context Protocol (MCP) tools for Flutter/Dart development tasks in the Alannaam project.
+
+## Primary Rule: Prefer Dart MCP over Flutter Commands
+
+**ALWAYS prefer using `mcp_dart_*` tools over standard `flutter` or `dart` commands when available.**
+
+## Available Dart MCP Tools and Usage
+
+### 1. Project Analysis and Code Quality
+
+#### `mcp_dart_analyze_files`
+
+- **Use for**: Comprehensive project analysis and linting
+- **When to use**: Before commits, during code reviews, when investigating issues
+- **Replaces**: `flutter analyze` or `dart analyze`
+- **Benefits**: More comprehensive analysis with AI-friendly output
+
+#### `mcp_dart_dart_fix`
+
+- **Use for**: Automatically fixing common Dart/Flutter issues
+- **When to use**: After analysis shows fixable issues
+- **Replaces**: `dart fix --apply`
+- **Benefits**: Consistent fix application across the project
+
+#### `mcp_dart_dart_format`
+
+- **Use for**: Code formatting
+- **When to use**: Before commits, during code cleanup
+- **Replaces**: `dart format .` or `flutter format`
+- **Benefits**: Consistent formatting with better integration
+
+### 2. Package Management
+
+#### `mcp_dart_pub`
+
+- **Use for**: All pub operations (get, add, remove, upgrade)
+- **When to use**: Managing dependencies
+- **Replaces**: `flutter pub get`, `flutter pub add`, etc.
+- **Benefits**: Better error handling and progress tracking
+
+#### `mcp_dart_pub_dev_search`
+
+- **Use for**: Discovering packages on pub.dev
+- **When to use**: Looking for new dependencies or alternatives
+- **Replaces**: Manual pub.dev browsing
+- **Benefits**: AI-assisted package selection with relevant metadata
+
+### 3. Testing
+
+#### `mcp_dart_run_tests`
+
+- **Use for**: Running Dart/Flutter tests
+- **When to use**: All test execution scenarios
+- **Replaces**: `flutter test` or `dart test`
+- **Benefits**: Better test result parsing and error reporting
+
+### 4. Code Navigation and Understanding
+
+#### `mcp_dart_resolve_workspace_symbol`
+
+- **Use for**: Finding symbols, classes, functions across the workspace
+- **When to use**: Code navigation, symbol lookup, refactoring
+- **Benefits**: Fuzzy search with location information
+
+#### `mcp_dart_hover`
+
+- **Use for**: Getting type information and documentation at cursor position
+- **When to use**: Understanding code, checking types, viewing docs
+- **Benefits**: Rich hover information for better code understanding
+
+#### `mcp_dart_signature_help`
+
+- **Use for**: Getting function/method signature information
+- **When to use**: Understanding API usage, parameter information
+- **Benefits**: Detailed signature help for better code completion
+
+### 5. Development Workflow
+
+#### `mcp_dart_create_project`
+
+- **Use for**: Creating new Dart/Flutter projects
+- **When to use**: Setting up new modules or example projects
+- **Replaces**: `flutter create` or `dart create`
+- **Benefits**: Template-based creation with better configuration
+
+#### `mcp_dart_add_roots` / `mcp_dart_remove_roots`
+
+- **Use for**: Managing project roots for MCP server
+- **When to use**: Setting up workspace, managing multi-project setups
+- **Benefits**: Proper workspace management for MCP tools
+
+## Implementation Guidelines
+
+### 1. Always Check for MCP Tool Availability
+
+```markdown
+Before suggesting any `flutter` or `dart` command, first check if there's an equivalent `mcp_dart_*` tool available.
+```
+
+### 2. Error Handling
+
+- MCP tools provide better error context and AI-friendly output
+- Use MCP tools for debugging and troubleshooting
+- Fallback to standard commands only when MCP tools are unavailable
+
+### 3. Workflow Integration
+
+- Use `mcp_dart_analyze_files` before any major code changes
+- Use `mcp_dart_dart_fix` after analysis to auto-fix issues
+- Use `mcp_dart_dart_format` before commits
+- Use `mcp_dart_run_tests` for all testing scenarios
+
+### 4. Development Efficiency
+
+- Use `mcp_dart_pub_dev_search` when looking for packages
+- Use `mcp_dart_resolve_workspace_symbol` for code navigation
+- Use `mcp_dart_hover` and `mcp_dart_signature_help` for code understanding
+
+## Examples of Preferred Usage
+
+### Instead of
+
+```bash
+flutter analyze
+dart fix --apply
+flutter format
+flutter test
+flutter pub get
+```
+
+### Use
+
+```markdown
+- mcp_dart_analyze_files for project analysis
+- mcp_dart_dart_fix for automatic fixes
+- mcp_dart_dart_format for code formatting
+- mcp_dart_run_tests for test execution
+- mcp_dart_pub with command: "get" for dependencies
+```
+
+## Benefits of Using Dart MCP Tools
+
+1. **Better AI Integration**: Tools designed for AI interaction
+2. **Enhanced Error Reporting**: More detailed and actionable error messages
+3. **Consistent Output**: Standardized output format for better parsing
+4. **Workspace Awareness**: Better understanding of project structure
+5. **Performance**: Optimized for development workflows
+6. **Future-Proof**: Aligned with modern AI-assisted development practices
+
+## When NOT to Use MCP Tools
+
+- When MCP tools are not available or not working
+- For simple one-off commands where standard tools are more appropriate
+- When specific flags or options are needed that MCP tools don't support
+- During CI/CD pipelines where standard tools are required
+
+## Integration with Alannaam Project
+
+This rule integrates with existing project patterns:
+
+- Supports the established error handling patterns
+- Works with existing state management architecture
+- Maintains consistency with UI standards
+- Enhances the development workflow established in other rules
+
+## Maintenance
+
+- Regularly test MCP tool availability and functionality
+- Update tool usage patterns as new MCP tools become available
+- Provide fallback instructions when MCP tools are unavailable
+- Keep documentation up to date with latest MCP capabilities
+
+---
+
+*This rule ensures optimal development efficiency by leveraging modern AI-assisted development tools while maintaining compatibility with traditional Flutter/Dart workflows.*# Dart MCP Tool Usage Guidelines
+
+This rule establishes the preferred usage of Dart Model Context Protocol (MCP) tools for Flutter/Dart development tasks in the Alannaam project.
+
+## Primary Rule: Prefer Dart MCP over Flutter Commands
+
+**ALWAYS prefer using `mcp_dart_*` tools over standard `flutter` or `dart` commands when available.**
+
+## Available Dart MCP Tools and Usage
+
+### 1. Project Analysis and Code Quality
+
+#### `mcp_dart_analyze_files`
+
+- **Use for**: Comprehensive project analysis and linting
+- **When to use**: Before commits, during code reviews, when investigating issues
+- **Replaces**: `flutter analyze` or `dart analyze`
+- **Benefits**: More comprehensive analysis with AI-friendly output
+
+#### `mcp_dart_dart_fix`
+
+- **Use for**: Automatically fixing common Dart/Flutter issues
+- **When to use**: After analysis shows fixable issues
+- **Replaces**: `dart fix --apply`
+- **Benefits**: Consistent fix application across the project
+
+#### `mcp_dart_dart_format`
+
+- **Use for**: Code formatting
+- **When to use**: Before commits, during code cleanup
+- **Replaces**: `dart format .` or `flutter format`
+- **Benefits**: Consistent formatting with better integration
+
+### 2. Package Management
+
+#### `mcp_dart_pub`
+
+- **Use for**: All pub operations (get, add, remove, upgrade)
+- **When to use**: Managing dependencies
+- **Replaces**: `flutter pub get`, `flutter pub add`, etc.
+- **Benefits**: Better error handling and progress tracking
+
+#### `mcp_dart_pub_dev_search`
+
+- **Use for**: Discovering packages on pub.dev
+- **When to use**: Looking for new dependencies or alternatives
+- **Replaces**: Manual pub.dev browsing
+- **Benefits**: AI-assisted package selection with relevant metadata
+
+### 3. Testing
+
+#### `mcp_dart_run_tests`
+
+- **Use for**: Running Dart/Flutter tests
+- **When to use**: All test execution scenarios
+- **Replaces**: `flutter test` or `dart test`
+- **Benefits**: Better test result parsing and error reporting
+
+### 4. Code Navigation and Understanding
+
+#### `mcp_dart_resolve_workspace_symbol`
+
+- **Use for**: Finding symbols, classes, functions across the workspace
+- **When to use**: Code navigation, symbol lookup, refactoring
+- **Benefits**: Fuzzy search with location information
+
+#### `mcp_dart_hover`
+
+- **Use for**: Getting type information and documentation at cursor position
+- **When to use**: Understanding code, checking types, viewing docs
+- **Benefits**: Rich hover information for better code understanding
+
+#### `mcp_dart_signature_help`
+
+- **Use for**: Getting function/method signature information
+- **When to use**: Understanding API usage, parameter information
+- **Benefits**: Detailed signature help for better code completion
+
+### 5. Development Workflow
+
+#### `mcp_dart_create_project`
+
+- **Use for**: Creating new Dart/Flutter projects
+- **When to use**: Setting up new modules or example projects
+- **Replaces**: `flutter create` or `dart create`
+- **Benefits**: Template-based creation with better configuration
+
+#### `mcp_dart_add_roots` / `mcp_dart_remove_roots`
+
+- **Use for**: Managing project roots for MCP server
+- **When to use**: Setting up workspace, managing multi-project setups
+- **Benefits**: Proper workspace management for MCP tools
+
+## Implementation Guidelines
+
+### 1. Always Check for MCP Tool Availability
+
+```markdown
+Before suggesting any `flutter` or `dart` command, first check if there's an equivalent `mcp_dart_*` tool available.
+```
+
+### 2. Error Handling
+
+- MCP tools provide better error context and AI-friendly output
+- Use MCP tools for debugging and troubleshooting
+- Fallback to standard commands only when MCP tools are unavailable
+
+### 3. Workflow Integration
+
+- Use `mcp_dart_analyze_files` before any major code changes
+- Use `mcp_dart_dart_fix` after analysis to auto-fix issues
+- Use `mcp_dart_dart_format` before commits
+- Use `mcp_dart_run_tests` for all testing scenarios
+
+### 4. Development Efficiency
+
+- Use `mcp_dart_pub_dev_search` when looking for packages
+- Use `mcp_dart_resolve_workspace_symbol` for code navigation
+- Use `mcp_dart_hover` and `mcp_dart_signature_help` for code understanding
+
+## Examples of Preferred Usage
+
+### Instead of
+
+```bash
+flutter analyze
+dart fix --apply
+flutter format
+flutter test
+flutter pub get
+```
+
+### Use
+
+```markdown
+- mcp_dart_analyze_files for project analysis
+- mcp_dart_dart_fix for automatic fixes
+- mcp_dart_dart_format for code formatting
+- mcp_dart_run_tests for test execution
+- mcp_dart_pub with command: "get" for dependencies
+```
+
+## Benefits of Using Dart MCP Tools
+
+1. **Better AI Integration**: Tools designed for AI interaction
+2. **Enhanced Error Reporting**: More detailed and actionable error messages
+3. **Consistent Output**: Standardized output format for better parsing
+4. **Workspace Awareness**: Better understanding of project structure
+5. **Performance**: Optimized for development workflows
+6. **Future-Proof**: Aligned with modern AI-assisted development practices
+
+## When NOT to Use MCP Tools
+
+- When MCP tools are not available or not working
+- For simple one-off commands where standard tools are more appropriate
+- When specific flags or options are needed that MCP tools don't support
+- During CI/CD pipelines where standard tools are required
+
+## Integration with Alannaam Project
+
+This rule integrates with existing project patterns:
+
+- Supports the established error handling patterns
+- Works with existing state management architecture
+- Maintains consistency with UI standards
+- Enhances the development workflow established in other rules
+
+## Maintenance
+
+- Regularly test MCP tool availability and functionality
+- Update tool usage patterns as new MCP tools become available
+- Provide fallback instructions when MCP tools are unavailable
+- Keep documentation up to date with latest MCP capabilities
+
+---
+
+*This rule ensures optimal development efficiency by leveraging modern AI-assisted development tools while maintaining compatibility with traditional Flutter/Dart workflows.*
